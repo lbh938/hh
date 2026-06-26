@@ -1,0 +1,18 @@
+{
+  "current": {
+    "color_accent": "#1a1a1a",
+    "color_text": "#121212",
+    "color_background": "#ffffff",
+    "type_header_font": "helvetica_n4",
+    "type_body_font": "helvetica_n4",
+    "page_width": 1200
+  },
+  "presets": {
+    "Default": {
+      "color_accent": "#1a1a1a",
+      "color_text": "#121212",
+      "color_background": "#ffffff",
+      "page_width": 1200
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{%- liquid
+  assign target = product | default: variant
+  assign on_sale = false
+  if target.compare_at_price > target.price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="price {% if on_sale %}price--on-sale{% endif %}">
+  {%- if target.price_varies and product -%}
+    <span class="price__regular">
+      {{ 'products.product.from_price' | t: price: target.price | money }}
+    </span>
+  {%- else -%}
+    <span class="price__regular">{{ target.price | money }}</span>
+  {%- endif -%}
+
+  {%- if on_sale -%}
+    <s class="price__compare">{{ target.compare_at_price | money }}</s>
+    <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+  {%- endif -%}
+</div>

@@ -1,0 +1,43 @@
+<section class="cart page-width">
+  <h1>{{ 'cart.general.title' | t }}</h1>
+
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart__form">
+      <ul class="cart__items">
+        {%- for item in cart.items -%}
+          <li class="cart__item">
+            <a href="{{ item.url }}" class="cart__item-media">
+              {%- if item.image -%}
+                <img src="{{ item.image | image_url: width: 150 }}" alt="{{ item.image.alt | escape }}" width="75" height="75" loading="lazy">
+              {%- endif -%}
+            </a>
+            <div class="cart__item-details">
+              <a href="{{ item.url }}">{{ item.product.title }}</a>
+              <p>{{ item.final_price | money }}</p>
+              <input
+                type="number"
+                name="updates[]"
+                value="{{ item.quantity }}"
+                min="0"
+                aria-label="{{ 'products.product.quantity' | t }}"
+              >
+              <a href="{{ item.url_to_remove }}" class="link">{{ 'cart.general.remove' | t }}</a>
+            </div>
+            <div class="cart__item-total">{{ item.final_line_price | money }}</div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="cart__footer">
+        <p class="cart__subtotal">
+          {{ 'cart.general.subtotal' | t }}: <strong>{{ cart.total_price | money }}</strong>
+        </p>
+        <button type="submit" name="update" class="btn btn--secondary">{{ 'cart.general.title' | t }}</button>
+        <button type="submit" name="checkout" class="btn">{{ 'cart.general.checkout' | t }}</button>
+      </div>
+    </form>
+  {%- else -%}
+    <p class="cart__empty">{{ 'cart.general.empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.general.continue_shopping' | t }}</a>
+  {%- endif -%}
+</section>

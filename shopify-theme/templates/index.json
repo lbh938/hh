@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Welcome to Ma boutique",
+        "subheading": "A fast, minimal Shopify starter theme.",
+        "button_label": "Shop now",
+        "bg_color": "#f4f4f4"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured products",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["hero", "featured"]
+}
